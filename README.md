@@ -1,17 +1,22 @@
+[![Lithic, a stone carving studio](cover.jpg)](https://new-stone-age.github.io/lithic/)
+
 # Lithic
 
-[Open the carving studio](https://new-stone-age.github.io/lithic/)
+[Play in your browser](https://new-stone-age.github.io/lithic/) · [Start in Low power](https://new-stone-age.github.io/lithic/?quality=lite) · [Visit the gallery](https://new-stone-age.github.io/lithic/?gallery=bough)
 
-Free a ring from a block of Carrara marble, cut a working wheel, engrave jade or make your own relief. Walk around the studio to see your carvings on display.
+Free a working marble ring, cut a wheel from jade, engrave a branch or carve your own relief. Walk around the studio to see your pieces on display.
 
-- For a first cut, click each gold marker twice on the marble ring. The keyboard shortcut is **A A D D**.
-- Press **C** to angle the chisel, **V** to explore the room, **S** to share a carving or **H** for the controls.
-- Choose **Built with Stone** to inspect the renderer. A browser with hardware acceleration and WebGL 2 or WebGPU is recommended.
+- Start with the two gold markers on the marble ring. Click each twice or press **A A D D**.
+- Press **N** for **Pattern**. Shuffle the mineral grain or the sculpted relief. Enter six digits to repeat a pattern, or choose **Original**. Your first strike fixes the relief. Grain stays editable.
+- Press **C** to angle and place the chisel, **V** to walk around, **S** to share or **H** for help.
+- Open **Built with Stone** to inspect the scene and change graphics settings. For integrated graphics, start with **Low power** and try **Fast** under Motion detail. The browser needs WebGL 2 or WebGPU.
 
-Lithic runs on your device. Work is saved in the current browser. Use **Carving files** to keep an editable backup. A shared link includes the carving and anyone with the link can open a copy. Share on X opens a draft that you control.
+## Keep or share a carving
+
+The game saves work in this browser. Use **Carving files** to save an editable .lithic backup. **Copy replay link** includes the visible cuts and patterns. Anyone with the link can watch and open a copy. For longer pieces, save a self-contained HTML replay. **Share on X** opens a draft that you control.
 
 ## Built with Stone
 
-The [Stone](https://github.com/new-stone-age/stone) program compiles to WebAssembly. It models the solid, computes impacts and fracture, builds the studio and sends draw commands to the browser. The browser supplies input, storage, audio playback and graphics APIs.
+[Stone](https://github.com/new-stone-age/stone) generates the relief and mineral patterns, models the solid, computes impacts and fracture, builds the room and sends drawing commands to the browser. The game compiles to WebAssembly. WebGL 2 and WebGPU draw the same carving.
 
-This repository hosts the playable release. To use it offline, [download the HTML file](https://github.com/new-stone-age/lithic/raw/refs/heads/main/index.html) and open it in your browser. Local files and the live page may have separate saves. The Stone and typeface license notices are embedded in the file.
+This repository hosts the playable release. To play offline, [download the HTML file](https://github.com/new-stone-age/lithic/raw/refs/heads/main/index.html) and open it in your browser. Offline files and the live game may have separate saves. Stone and typeface license notices are embedded in the file.
