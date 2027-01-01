@@ -5221,10 +5221,34 @@ function loader(message,error){
   root.setAttribute('aria-busy','true');by('loader').querySelector('span').textContent=message;
   if(error)console.error(error);
 }
+const allocationFailed=error=>/incomplete webgl|out of memory|allocation failed/i.test(error?.message);
+function smallerTargets(api){
+  quality.value='lite';
+  graphics(api,'Using Low power to fit this graphics device.');
+}
+// A resize can exhaust graphics memory after startup. Let Stone finish
+// restoring its camera and scene state before replacing the device.
+let targetError=null;
+function renderPacket(ptr,length){
+  if(targetError)return;
+  try{submit(ptr,length)}
+  catch(error){
+    if(!allocationFailed(error))throw error;
+    const id=epoch;
+    targetError=error;
+    queueMicrotask(()=>{
+      if(id!==epoch||targetError!==error)return;
+      targetError=null;
+      if(!lowPower){smallerTargets('gl');return}
+      ready=false;if(checking)finishCheck();
+      loader('Graphics memory is full. Try a smaller window and reload.',error);
+    });
+  }
+}
 async function graphics(api,why){
   pause();
   const id=++epoch;
-  ready=false;
+  targetError=null;ready=false;
   if(checking)finishCheck();
   by('measured').hidden=true;
   loader('Preparing the studio');
@@ -5244,7 +5268,7 @@ async function graphics(api,why){
     if(api==='auto'){
       try{next=webglDevice(target,code,profile)}
       catch(error){
-        if(!navigator.gpu)throw error;
+        if(!navigator.gpu||(!lowPower&&allocationFailed(error)))throw error;
         target=document.createElement('canvas');target.setAttribute('aria-hidden','true');
       }
     }
@@ -5294,10 +5318,7 @@ async function graphics(api,why){
   }catch(error){
     if(id!==epoch)return;
     if(next?.name==='WebGPU'){graphics('gl','Continuing with WebGL 2.');return}
-    if(!lowPower&&/incomplete webgl|out of memory|allocation failed/i.test(error.message)){
-      quality.value='lite';
-      graphics('gl','Using Low power to fit this graphics device.');return;
-    }
+    if(!lowPower&&allocationFailed(error)){smallerTargets(api);return}
     ready=false;
     loader('This studio needs WebGL 2 or WebGPU. Check browser hardware acceleration and reload.',error);
   }
@@ -5618,6 +5639,8 @@ function photograph(centered){
     if(c.width!==w)canvas.width=c.width;
     if(c.height!==h)canvas.height=c.height;
     e.photograph(c.width,c.height,+centered);
+    // A failed full-size export can still leave enough room for the bench.
+    if(targetError){const error=targetError;targetError=null;throw error}
     ctx.drawImage(canvas,0,0);
   }finally{
     if(canvas.width!==w)canvas.width=w;
@@ -5825,7 +5848,7 @@ const walk=makeStudio({by,root,scene,read,bytes,game:()=>e,module:()=>appModule,
 });
 try{
   appModule=new WebAssembly.Module(bytes(wasmPayload));
-  e=new WebAssembly.Instance(appModule,{env:{gpu_submit:(ptr,length)=>submit(ptr,length)}}).exports;
+  e=new WebAssembly.Instance(appModule,{env:{gpu_submit:renderPacket}}).exports;
   const ro=new ResizeObserver(fit);ro.observe(scene);ro.observe(by('framing'));
   window.addEventListener('resize',fit);
   document.addEventListener('visibilitychange',()=>{
