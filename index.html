@@ -547,7 +547,9 @@ nav #gallery .icon{display:block;width:18px}
 #studio.walking #strikeBar{display:none}
 #studio.placing #scene{cursor:crosshair}
 #studio.placing #reticle{display:none}
-#metrics{max-height:calc(100% - 96px);overflow:auto;scrollbar-width:thin;scrollbar-color:#927b58 transparent}
+#metrics{max-height:calc(100% - 96px);overflow:auto;padding-top:0;scroll-padding-top:58px;scrollbar-width:thin;scrollbar-color:#927b58 transparent}
+#metrics .panelTop{position:sticky;top:0;z-index:1;background:#1d2220;margin:0 -20px;padding:14px 20px 10px;border-bottom:1px solid var(--line)}
+#metrics dl{margin-top:6px}
 #response{color:var(--gold)}
 @media(max-width:760px),(max-aspect-ratio:4/5){
 #posePanel{right:50%;bottom:calc(100% + 10px);transform:translateX(50%)}
@@ -559,7 +561,7 @@ nav #gallery .icon{display:block;width:18px}
 #strikeBar{right:60px;bottom:92px}
 #studio.placing #toast{bottom:149px}
 #posePanel{bottom:50%;transform:translateY(50%)}
-#metrics{max-height:calc(100% - 36px)}
+#metrics{bottom:calc(54px + env(safe-area-inset-bottom));max-height:calc(100% - 66px - env(safe-area-inset-bottom) - env(safe-area-inset-top))}
 }
 @media(max-width:345px) and (orientation:portrait){
 #rail{gap:1px}
