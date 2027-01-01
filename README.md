@@ -9,7 +9,7 @@ Free a working marble ring, cut a wheel from jade, engrave a branch or carve you
 - Start with the two gold markers on the marble ring. Click each twice or press **A A D D**.
 - Press **N** for **Pattern**. Shuffle the mineral grain or the sculpted relief. Enter six digits to repeat a pattern, or choose **Original**. Your first strike fixes the relief. Grain stays editable.
 - Press **C** to angle and place the chisel, **V** to walk around, **S** to share or **H** for help.
-- Open **Built with Stone** to inspect the scene and change graphics settings. For integrated graphics, start with **Low power** and try **Fast** under Motion detail. The browser needs WebGL 2 or WebGPU.
+- Open **Built with Stone** to inspect the scene and change graphics settings. For integrated graphics, start with **Low power**, then choose **Test this device**. If movement feels slow, choose **Fast** under Motion detail. The browser needs WebGL 2 or WebGPU.
 
 ## Keep or share a carving
 
