@@ -17,6 +17,8 @@ The game saves work in this browser. Use **Carving files** to save an editable .
 
 ## Built with Stone
 
-[Stone](https://github.com/new-stone-age/stone) generates the relief and mineral patterns, models the solid, computes impacts and fracture, builds the room and sends drawing commands to the browser. The game compiles to WebAssembly. WebGL 2 and WebGPU draw the same carving.
+Stone generates the relief and mineral patterns, models the solid, computes impacts and fracture, builds the room and sends drawing commands to the browser. The game compiles to WebAssembly. WebGL 2 and WebGPU draw the same carving.
+
+Open the [Stone website](https://new-stone-age.github.io/stone/) or [Stone on GitHub](https://github.com/new-stone-age/stone) from the lower left of the workbench. On small landscape screens, open the renderer panel there to find both links. Each opens in a new tab so you can keep carving.
 
 This repository hosts the playable release. To play offline, [download the HTML file](https://github.com/new-stone-age/lithic/raw/refs/heads/main/index.html) and open it in your browser. Offline files and the live game may have separate saves. Stone and typeface license notices are embedded in the file.
